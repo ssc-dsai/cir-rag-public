@@ -23,7 +23,7 @@ async-timeout==5.0.1
     #   asyncpg
 asyncpg==0.30.0
     # via fastapi-app (pyproject.toml)
-attrs==25.3.0
+attrs==26.1.0
     # via
     #   aiohttp
     #   jsonschema
