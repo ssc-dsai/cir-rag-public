@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: rag-postgres-openai-python
+metadata:
+    template: rag-postgres-openai-python@0.0.1
+requiredVersions:
+    azd: ">= 1.10.0"
+services:
+    web:
+        project: ./src/backend
+        language: py
+        module: web
+        host: containerapp
+        docker:
+            remoteBuild: true
+        hooks:
+            prebuild:
+                windows:
+                    shell: pwsh
+                    run: |
+                        Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ" | Out-File -FilePath .deployment-timestamp -NoNewline
+                        cd ../frontend;npm install;npm run build
+                        node -p "require('./package.json').version" | Out-File -FilePath ../backend/static/version.txt -NoNewline
+                    interactive: false
+                    continueOnError: false
+                posix:
+                    shell: sh
+                    run: |
+                        date -u +"%Y-%m-%dT%H:%M:%SZ" > .deployment-timestamp
+                        cd ../frontend && npm install && npm run build
+                        node -p "require('./package.json').version" > ../backend/static/version.txt
+                    interactive: false
+                    continueOnError: false
+hooks:
+    postdeploy:
+        windows:
+            shell: pwsh
+            run: .\scripts\trigger_data_processing_job.ps1 -NoWait
+            interactive: false
+            continueOnError: true
+        posix:
+            shell: sh
+            run: ./scripts/trigger_data_processing_job.sh --no-wait
+            interactive: false
+            continueOnError: true
+    postprovision:
+        windows:
+            shell: pwsh
+            run: .\scripts\setup_postgres_database.ps1;.\scripts\setup_postgres_azurerole.ps1;.\scripts\setup_postgres_seeddata.ps1;.\scripts\setup_postgres_lookup_tables.ps1
+            interactive: true
+            continueOnError: false
+        posix:
+            shell: sh
+            run: ./scripts/setup_postgres_database.sh;./scripts/setup_postgres_azurerole.sh;./scripts/setup_postgres_seeddata.sh;./scripts/setup_postgres_lookup_tables.sh
+            interactive: true
+            continueOnError: false
+pipeline:
+  variables:
+    - DEPLOY_AZURE_OPENAI
+    - OPENAI_CHAT_HOST
+    - OPENAI_EMBED_HOST
+    - AZURE_OPENAI_ENDPOINT
+    - AZURE_OPENAI_VERSION
+    - AZURE_OPENAI_CHAT_DEPLOYMENT
+    - AZURE_OPENAI_CHAT_MODEL
+    - AZURE_OPENAI_CHAT_DEPLOYMENT_VERSION
+    - AZURE_OPENAI_CHAT_DEPLOYMENT_CAPACITY
+    - AZURE_OPENAI_EVAL_DEPLOYMENT_SKU
+    - AZURE_OPENAI_EMBED_DEPLOYMENT
+    - AZURE_OPENAI_EMBED_MODEL
+    - AZURE_OPENAI_EMBED_DEPLOYMENT_VERSION
+    - AZURE_OPENAI_EMBED_DEPLOYMENT_CAPACITY
+    - AZURE_OPENAI_EMBED_DEPLOYMENT_SKU
+    - AZURE_OPENAI_EMBED_DIMENSIONS
+    - AZURE_OPENAI_EMBEDDING_COLUMN
+    - AZURE_OPENAI_EVAL_DEPLOYMENT
+    - AZURE_OPENAI_EVAL_MODEL
+    - USE_AI_PROJECT
+    - AZURE_STORAGE_ACCOUNT
+    - AZURE_STORAGE_CONTAINER

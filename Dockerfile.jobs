@@ -1,0 +1,30 @@
+FROM python:3.12-bullseye
+
+RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
+    && apt-get -y install --no-install-recommends postgresql-client \
+    && apt-get clean -y && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --upgrade pip
+
+WORKDIR /app
+
+# Install backend package dependencies (includes clustering deps)
+COPY src/backend/requirements.txt ./requirements.txt
+RUN python -m pip install -r requirements.txt
+
+# Install ingestion-specific dependencies
+COPY scripts/requirements-ingestion.txt ./requirements-ingestion.txt
+RUN python -m pip install -r requirements-ingestion.txt
+
+# Install clustering packages (ensure they're available even if not in requirements.txt)
+RUN python -m pip install hdbscan umap-learn scikit-learn
+
+# Copy backend package and install it
+COPY src/backend/ ./src/backend/
+RUN python -m pip install ./src/backend/
+
+# Copy scripts and config
+COPY scripts/ ./scripts/
+COPY config/ ./config/
+
+# No entrypoint - command is provided by the Container App Job

@@ -1,0 +1,342 @@
+[
+  {
+    "role": "user",
+    "content": "What does CBSA stand for?"
+  },
+  {
+    "id": "call_lookup_cbsa",
+    "call_id": "call_lookup_cbsa",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT en_deptname, en_deptac, fr_deptname, fr_deptac FROM department_name WHERE en_deptac = 'CBSA' OR en_deptac_search = 'CBSA' LIMIT 1\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_lookup_cbsa",
+    "call_id": "call_lookup_cbsa",
+    "output": "{\"results\": [{\"en_deptname\": \"Canada Border Services Agency\", \"en_deptac\": \"CBSA\", \"fr_deptname\": \"Agence des services frontaliers du Canada\", \"fr_deptac\": \"ASFC\"}], \"sql_query\": \"SELECT en_deptname, en_deptac, fr_deptname, fr_deptac FROM department_name WHERE en_deptac = 'CBSA' LIMIT 1\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me their recent incidents"
+  },
+  {
+    "id": "call_cbsa_incidents",
+    "call_id": "call_cbsa_incidents",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 10\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_cbsa_incidents",
+    "call_id": "call_cbsa_incidents",
+    "output": "{\"results\": [{\"id\": 123, \"incident\": \"INC001\", \"affected_customers\": \"CBSA\", \"actual_start_time\": \"2024-01-15\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 10\", \"row_count\": 10}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What incidents happened with CRA last week?"
+  },
+  {
+    "id": "call_cra_lastweek",
+    "call_id": "call_cra_lastweek",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CRA' AND actual_start_time >= CURRENT_DATE - INTERVAL '7 days' ORDER BY actual_start_time DESC LIMIT 20\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_cra_lastweek",
+    "call_id": "call_cra_lastweek",
+    "output": "{\"results\": [{\"id\": 456, \"incident\": \"INC002\", \"affected_customers\": \"CRA\", \"actual_start_time\": \"2024-01-18\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CRA' AND actual_start_time >= CURRENT_DATE - INTERVAL '7 days' ORDER BY actual_start_time DESC LIMIT 20\", \"row_count\": 2}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me network outages for CBSA"
+  },
+  {
+    "id": "call_cbsa_network",
+    "call_id": "call_cbsa_network",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 30\",\"semantic_filter\":\"network outages\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_cbsa_network",
+    "call_id": "call_cbsa_network",
+    "output": "{\"results\": [{\"id\": 789, \"incident\": \"INC003\", \"affected_customers\": \"CBSA\", \"actual_start_time\": \"2024-01-10\", \"rag_score\": 0.0234}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 30\", \"row_count\": 5, \"semantic_filter\": \"network outages\"}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "How many incidents are in the database?"
+  },
+  {
+    "id": "call_total_count",
+    "call_id": "call_total_count",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT COUNT(*) as total_incidents FROM cir_database\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_total_count",
+    "call_id": "call_total_count",
+    "output": "{\"results\": [{\"total_incidents\": 1247}], \"sql_query\": \"SELECT COUNT(*) as total_incidents FROM cir_database\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Count incidents by customer in 2024"
+  },
+  {
+    "id": "call_count_by_customer",
+    "call_id": "call_count_by_customer",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT affected_customers, COUNT(*) as incident_count FROM cir_database WHERE actual_start_time >= '2024-01-01' GROUP BY affected_customers ORDER BY incident_count DESC\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_count_by_customer",
+    "call_id": "call_count_by_customer",
+    "output": "{\"results\": [{\"affected_customers\": \"CBSA\", \"incident_count\": 45}, {\"affected_customers\": \"CRA\", \"incident_count\": 32}, {\"affected_customers\": \"GAC\", \"incident_count\": 28}], \"sql_query\": \"SELECT affected_customers, COUNT(*) as incident_count FROM cir_database WHERE actual_start_time >= '2024-01-01' GROUP BY affected_customers ORDER BY incident_count DESC\", \"row_count\": 3}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What incidents happened in February 2012 for CBSA?"
+  },
+  {
+    "id": "call_cbsa_feb2012",
+    "call_id": "call_cbsa_feb2012",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CBSA' AND actual_start_time >= '2012-02-01' AND actual_start_time < '2012-03-01' ORDER BY actual_start_time DESC LIMIT 20\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_cbsa_feb2012",
+    "call_id": "call_cbsa_feb2012",
+    "output": "{\"results\": [{\"id\": 234, \"incident\": \"INC004\", \"affected_customers\": \"CBSA\", \"actual_start_time\": \"2012-02-15\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CBSA' AND actual_start_time >= '2012-02-01' AND actual_start_time < '2012-03-01' ORDER BY actual_start_time DESC LIMIT 20\", \"row_count\": 3}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What is the average resolution time for P1 incidents?"
+  },
+  {
+    "id": "call_avg_resolution",
+    "call_id": "call_avg_resolution",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT AVG(EXTRACT(EPOCH FROM (resolution_time - actual_start_time)) / 3600) as avg_hours FROM cir_database WHERE priority = '1' AND resolution_time IS NOT NULL AND actual_start_time IS NOT NULL\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_avg_resolution",
+    "call_id": "call_avg_resolution",
+    "output": "{\"results\": [{\"avg_hours\": 4.5}], \"sql_query\": \"SELECT AVG(EXTRACT(EPOCH FROM (resolution_time - actual_start_time)) / 3600) as avg_hours FROM cir_database WHERE priority = '1' AND resolution_time IS NOT NULL AND actual_start_time IS NOT NULL\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me database performance issues in the last month"
+  },
+  {
+    "id": "call_db_performance",
+    "call_id": "call_db_performance",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE actual_start_time >= CURRENT_DATE - INTERVAL '30 days' ORDER BY actual_start_time DESC LIMIT 50\",\"semantic_filter\":\"database performance issues\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_db_performance",
+    "call_id": "call_db_performance",
+    "output": "{\"results\": [{\"id\": 567, \"incident\": \"INC005\", \"affected_customers\": \"GAC\", \"actual_start_time\": \"2024-01-20\", \"rag_score\": 0.0289}], \"sql_query\": \"SELECT * FROM cir_database WHERE actual_start_time >= CURRENT_DATE - INTERVAL '30 days' ORDER BY actual_start_time DESC LIMIT 50\", \"row_count\": 8, \"semantic_filter\": \"database performance issues\"}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me P1 and P2 incidents for CBSA in 2024"
+  },
+  {
+    "id": "call_p1_p2_cbsa",
+    "call_id": "call_p1_p2_cbsa",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, priority, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CBSA' AND priority IN ('1', '2') AND actual_start_time >= '2024-01-01' ORDER BY actual_start_time DESC LIMIT 20\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_p1_p2_cbsa",
+    "call_id": "call_p1_p2_cbsa",
+    "output": "{\"results\": [{\"id\": 345, \"incident\": \"INC007\", \"affected_customers\": \"CBSA\", \"priority\": \"1\", \"actual_start_time\": \"2024-01-19\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CBSA' AND priority IN ('1', '2') AND actual_start_time >= '2024-01-01' ORDER BY actual_start_time DESC LIMIT 20\", \"row_count\": 12}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What is the first and last incident in your database?"
+  },
+  {
+    "id": "call_first_last",
+    "call_id": "call_first_last",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"(SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, 'FIRST' as position FROM cir_database WHERE actual_start_time IS NOT NULL ORDER BY actual_start_time ASC LIMIT 1) UNION ALL (SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, 'LAST' as position FROM cir_database WHERE actual_start_time IS NOT NULL ORDER BY actual_start_time DESC LIMIT 1) ORDER BY actual_start_time ASC\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_first_last",
+    "call_id": "call_first_last",
+    "output": "{\"results\": [{\"id\": 1, \"incident\": \"INC000001\", \"affected_customers\": \"DND\", \"actual_start_time\": \"2010-01-05\", \"position\": \"FIRST\"}, {\"id\": 9999, \"incident\": \"INC009999\", \"affected_customers\": \"CBSA\", \"actual_start_time\": \"2024-01-25\", \"position\": \"LAST\"}], \"sql_query\": \"(SELECT ... UNION ALL ...) ORDER BY actual_start_time ASC\", \"row_count\": 2}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What's the most recent incident with CBSA?"
+  },
+  {
+    "id": "call_most_recent_cbsa",
+    "call_id": "call_most_recent_cbsa",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 1\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_most_recent_cbsa",
+    "call_id": "call_most_recent_cbsa",
+    "output": "{\"results\": [{\"id\": 789, \"incident\": \"INC007\", \"affected_customers\": \"CBSA\", \"actual_start_time\": \"2024-01-25\", \"incident_impact_description\": \"Service temporarily unavailable\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CBSA' ORDER BY actual_start_time DESC LIMIT 1\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me the newest CRA incident"
+  },
+  {
+    "id": "call_newest_cra",
+    "call_id": "call_newest_cra",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'CRA' ORDER BY actual_start_time DESC LIMIT 1\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_newest_cra",
+    "call_id": "call_newest_cra",
+    "output": "{\"results\": [{\"id\": 654, \"incident\": \"INC008\", \"affected_customers\": \"CRA\", \"actual_start_time\": \"2024-01-24\", \"incident_impact_description\": \"Login issues reported\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'CRA' ORDER BY actual_start_time DESC LIMIT 1\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Do you have access to all incidents in 2024?"
+  },
+  {
+    "id": "call_count_2024",
+    "call_id": "call_count_2024",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT COUNT(*) as total_incidents FROM cir_database WHERE actual_start_time >= '2024-01-01' AND actual_start_time < '2025-01-01'\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_count_2024",
+    "call_id": "call_count_2024",
+    "output": "{\"results\": [{\"total_incidents\": 342}], \"sql_query\": \"SELECT COUNT(*) as total_incidents FROM cir_database WHERE actual_start_time >= '2024-01-01' AND actual_start_time < '2025-01-01'\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "List the number affecting each department"
+  },
+  {
+    "id": "call_count_by_dept_2024",
+    "call_id": "call_count_by_dept_2024",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT affected_customers, COUNT(*) as incident_count FROM cir_database WHERE actual_start_time >= '2024-01-01' AND actual_start_time < '2025-01-01' GROUP BY affected_customers ORDER BY incident_count DESC\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_count_by_dept_2024",
+    "call_id": "call_count_by_dept_2024",
+    "output": "{\"results\": [{\"affected_customers\": \"CBSA\", \"incident_count\": 89}, {\"affected_customers\": \"CRA\", \"incident_count\": 76}, {\"affected_customers\": \"GAC\", \"incident_count\": 54}], \"sql_query\": \"SELECT affected_customers, COUNT(*) as incident_count FROM cir_database WHERE actual_start_time >= '2024-01-01' AND actual_start_time < '2025-01-01' GROUP BY affected_customers ORDER BY incident_count DESC\", \"row_count\": 3}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Can you show me all P1 incidents?"
+  },
+  {
+    "id": "call_count_p1",
+    "call_id": "call_count_p1",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT COUNT(*) as total_p1_incidents FROM cir_database WHERE priority = '1'\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_count_p1",
+    "call_id": "call_count_p1",
+    "output": "{\"results\": [{\"total_p1_incidents\": 128}], \"sql_query\": \"SELECT COUNT(*) as total_p1_incidents FROM cir_database WHERE priority = '1'\", \"row_count\": 1}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me the 5 most recent ones"
+  },
+  {
+    "id": "call_recent_p1",
+    "call_id": "call_recent_p1",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, priority, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE priority = '1' ORDER BY actual_start_time DESC LIMIT 5\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_recent_p1",
+    "call_id": "call_recent_p1",
+    "output": "{\"results\": [{\"id\": 891, \"incident\": \"INC009\", \"affected_customers\": \"CBSA\", \"priority\": \"1\", \"actual_start_time\": \"2024-01-26\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE priority = '1' ORDER BY actual_start_time DESC LIMIT 5\", \"row_count\": 5}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Show me IRCC incidents involving GCMS application"
+  },
+  {
+    "id": "call_ircc_gcms",
+    "call_id": "call_ircc_gcms",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT id, incident, affected_customers, actual_start_time, incident_impact_description, cause, resolution FROM cir_database WHERE affected_customers = 'IRCC' AND extracted_entities::jsonb -> 'systems' ? 'GCMS' ORDER BY actual_start_time DESC LIMIT 20\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_ircc_gcms",
+    "call_id": "call_ircc_gcms",
+    "output": "{\"results\": [{\"id\": 1001, \"incident\": \"INC010\", \"affected_customers\": \"IRCC\", \"actual_start_time\": \"2024-01-20\", \"incident_impact_description\": \"GCMS application experiencing intermittent timeouts\"}], \"sql_query\": \"SELECT * FROM cir_database WHERE affected_customers = 'IRCC' AND extracted_entities::jsonb -> 'systems' ? 'GCMS' ORDER BY actual_start_time DESC LIMIT 20\", \"row_count\": 15}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "Which service lines helped resolve those?"
+  },
+  {
+    "id": "call_gcms_service_lines",
+    "call_id": "call_gcms_service_lines",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT service, COUNT(*) as incident_count FROM cir_database WHERE affected_customers = 'IRCC' AND extracted_entities::jsonb -> 'systems' ? 'GCMS' GROUP BY service ORDER BY incident_count DESC\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_gcms_service_lines",
+    "call_id": "call_gcms_service_lines",
+    "output": "{\"results\": [{\"service\": \"Tele\", \"incident_count\": 8}, {\"service\": \"DCS\", \"incident_count\": 5}, {\"service\": \"ITS\", \"incident_count\": 2}], \"sql_query\": \"SELECT service, COUNT(*) as incident_count FROM cir_database WHERE affected_customers = 'IRCC' AND extracted_entities::jsonb -> 'systems' ? 'GCMS' GROUP BY service ORDER BY incident_count DESC\", \"row_count\": 3}",
+    "type": "function_call_output"
+  },
+  {
+    "role": "user",
+    "content": "What systems are mentioned in ESDC incidents?"
+  },
+  {
+    "id": "call_list_esdc_systems",
+    "call_id": "call_list_esdc_systems",
+    "name": "execute_sql_query",
+    "arguments": "{\"sql_query\":\"SELECT jsonb_array_elements_text(extracted_entities::jsonb -> 'systems') as system_name, COUNT(*) as incident_count FROM cir_database WHERE affected_customers = 'ESDC' AND extracted_entities IS NOT NULL GROUP BY system_name ORDER BY incident_count DESC LIMIT 20\"}",
+    "type": "function_call"
+  },
+  {
+    "id": "output_list_esdc_systems",
+    "call_id": "call_list_esdc_systems",
+    "output": "{\"results\": [{\"system_name\": \"SAP\", \"incident_count\": 12}, {\"system_name\": \"Citrix\", \"incident_count\": 8}, {\"system_name\": \"Exchange\", \"incident_count\": 5}], \"sql_query\": \"SELECT jsonb_array_elements_text(...) ... GROUP BY system_name ORDER BY incident_count DESC\", \"row_count\": 10}",
+    "type": "function_call_output"
+  }
+]

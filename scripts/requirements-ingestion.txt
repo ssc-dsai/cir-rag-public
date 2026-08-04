@@ -1,0 +1,25 @@
+# Requirements for Azure Blob Storage ingestion scripts
+# Install with: pip install -r scripts/requirements-ingestion.txt
+
+# Azure dependencies
+azure-storage-blob>=12.19.0
+azure-identity>=1.23.0
+
+# Data processing
+pandas>=2.0.0
+pyarrow>=14.0.0  # For SAS7BDAT file support
+pyyaml>=6.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.24.0
+
+# Optional: For clustering and UMAP
+# These are only needed if running clustering during ingestion
+# scikit-learn>=1.3.0
+# umap-learn>=0.5.5
+# hdbscan>=0.8.33

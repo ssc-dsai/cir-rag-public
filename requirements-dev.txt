@@ -1,0 +1,18 @@
+-r src/backend/requirements.txt
+ruff
+mypy
+types-requests
+pre-commit
+pip-tools
+pip-compile-cross-platform
+playwright
+pytest
+pytest-asyncio
+pytest-cov
+pytest-playwright
+pytest-snapshot
+locust
+psycopg[binary]>=3.1.0
+sqlparse
+dotenv-azd
+rapidfuzz>=3.0.0  # Fuzzy matching for entity resolution

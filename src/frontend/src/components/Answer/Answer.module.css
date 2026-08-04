@@ -1,0 +1,310 @@
+.answerContainer {
+    padding: 20px;
+    background: rgb(249, 249, 249);
+    border-radius: 8px;
+    box-shadow:
+        0px 2px 4px rgba(0, 0, 0, 0.14),
+        0px 0px 2px rgba(0, 0, 0, 0.12);
+    outline: transparent solid 1px;
+}
+
+.answerLogo {
+    font-size: 28px;
+}
+
+.answerText {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* Markdown styling - Tighter spacing */
+.answerText h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 6px;
+    line-height: 1.3;
+}
+
+.answerText h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #e1e4e8;
+    padding-bottom: 4px;
+    line-height: 1.3;
+}
+
+.answerText h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.answerText h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.answerText h5,
+.answerText h6 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.answerText p {
+    margin: 0 0 8px 0;
+    line-height: 1.6;
+}
+
+.answerText p:last-child {
+    margin-bottom: 0;
+}
+
+.answerText ul,
+.answerText ol {
+    margin: 0 0 8px 0;
+    padding-left: 24px;
+}
+
+.answerText li {
+    margin-bottom: 2px;
+    line-height: 1.5;
+}
+
+.answerText code {
+    background-color: rgba(175, 184, 193, 0.2);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+}
+
+.answerText pre {
+    background-color: #f6f8fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 12px;
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.answerText pre code {
+    background-color: transparent;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.answerText blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding-left: 12px;
+    margin: 8px 0;
+    color: #6a737d;
+}
+
+.answerText blockquote p {
+    margin-bottom: 4px;
+}
+
+.answerText a {
+    color: #0366d6;
+    text-decoration: none;
+}
+
+.answerText a:hover {
+    text-decoration: underline;
+}
+
+.answerText strong {
+    font-weight: 600;
+}
+
+.answerText em {
+    font-style: italic;
+}
+
+.answerText hr {
+    border: 0;
+    border-top: 1px solid #e1e4e8;
+    margin: 16px 0;
+}
+
+.answerText table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.answerText td,
+.answerText th {
+    border: 1px solid #dfe2e5;
+    padding: 6px 10px;
+    line-height: 1.4;
+}
+
+.answerText th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+}
+
+.answerText tr:nth-child(even) {
+    background-color: #f6f8fa;
+}
+
+/* Tighten spacing for nested lists */
+.answerText ul ul,
+.answerText ol ol,
+.answerText ul ol,
+.answerText ol ul {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+/* Remove extra spacing from first child */
+.answerText > *:first-child {
+    margin-top: 0;
+}
+
+/* Remove extra spacing from last child */
+.answerText > *:last-child {
+    margin-bottom: 0;
+}
+
+.selected {
+    outline: 2px solid rgba(115, 118, 225, 1);
+}
+
+.referenceMetadata {
+    margin-top: -16px;
+    font-style: italic;
+}
+
+.citationLearnMore {
+    margin-right: 5px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.citation {
+    font-weight: 500;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 0px 8px;
+    background: #d1dbfa;
+    color: #123bb6;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.citation:hover {
+    text-decoration: underline;
+}
+
+.followupQuestionsList {
+    margin-top: 10px;
+}
+
+.followupQuestionLearnMore {
+    margin-right: 5px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.followupQuestion {
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 0px 8px;
+    background: #e8ebfa;
+    color: black;
+    font-style: italic;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.supContainer {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.supContainer:hover {
+    text-decoration: underline;
+}
+
+sup {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: top;
+    top: -1;
+    margin: 0px 2px;
+    min-width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #d1dbfa;
+    color: #123bb6;
+    text-decoration-color: transparent;
+    outline: transparent solid 1px;
+    cursor: pointer;
+}
+
+.retryButton {
+    width: fit-content;
+}
+
+@keyframes loading {
+    0% {
+        content: "";
+    }
+    25% {
+        content: ".";
+    }
+    50% {
+        content: "..";
+    }
+    75% {
+        content: "...";
+    }
+    100% {
+        content: "";
+    }
+}
+
+.loadingdots::after {
+    content: "";
+    animation: loading 1s infinite;
+}
+
+/* Plotly chart styling */
+.answerText :global(.plotly-chart-placeholder) {
+    width: 100%;
+    min-height: 380px;
+    margin: 16px 0;
+    padding: 15px;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    overflow: hidden;
+}

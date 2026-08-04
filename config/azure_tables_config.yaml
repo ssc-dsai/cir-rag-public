@@ -1,0 +1,144 @@
+# Azure Blob Storage Tables Configuration
+# This file defines how to ingest SAS7BDAT tables from Azure Blob Storage
+
+# Azure Blob Storage connection settings
+azure:
+  # Storage account name (or set AZURE_STORAGE_ACCOUNT environment variable)
+  storage_account_name: "your_storage_account_name"
+
+  # Container name where the SAS7BDAT files are stored (or set AZURE_STORAGE_CONTAINER)
+  container_name: "your_container_name"
+
+  # Authentication method: "managed_identity", "service_principal", or "default_credential"
+  auth_method: "default_credential"
+
+  # Optional: For service principal authentication
+  # tenant_id: "your_tenant_id"
+  # client_id: "your_client_id"
+  # client_secret: "your_client_secret"  # Or use environment variable AZURE_CLIENT_SECRET
+
+# Table definitions
+# Each table represents a .sas7bdat.zip file in Azure Blob Storage
+tables:
+  # DIM_DEMAND_CIR_DETAILS - Main incident table
+  - name: "dim_demand_cir_details"
+    # Blob name in Azure storage
+    blob_name: "DIM_DEMAND_CIR_DETAILS.sas7bdat"
+    # Whether the file is zipped
+    is_zipped: true
+
+    # Column mapping: Maps SAS7BDAT columns to the incident database schema
+    # Format: database_field: sas_column_name
+    column_mapping:
+      branch: "BRANCH_SRC"
+      directorate: "DIRTRT_SRC"
+      reported_by: "RPT_BY_DEPT_SRC"
+      affected_customers: "RPT_BY_DEPT_SRC"
+      service: "AFCT_SRVC_SRC"
+      rc: "RSPBL_CODE"
+      cc: "CAUSE_CODE"
+      critical_app: "CRTL_APP_FLAG"
+      incident: "CIR_NMBR"
+      actual_start_time: "OPEN_DATE"
+      reported_start_time: "RPT_START_TIME"
+      resolution_time: "CLOSE_DATE"
+      enterprise_service: "ENTRPRS_SRVC_FLAG"
+      impacted_cbas_designated_site: "CBAS_SITE_IMPACT"
+      incident_impact_description: "IMPACT_DESC"
+      cause: "INCDNT_CAUSE"
+      resolution: "RESOLUTION"
+      follow_up_comments: "FLLWUP_CMNT"
+      ttr1: "BUS_CMPLT_HRS"
+      ttr2: "BUS_CMPLT_HRS"
+      priority: "PRIORITY"
+      business_outage_duration: "ACTUAL_CMPLT_HRS"
+      problem: "PRB_NMBR"
+      related_to_change: "RELATE_TO_CHANGE_FLAG"
+      exec_mgmt_escalation: "ESCALTD_BY"
+      iters: "COVRD_BY_HAW_OR_ITERS"
+      detected_by_monitoring: "DETECT_BY_MONITORING"
+      smb_review: "SMB_REVIEW"
+      itsm_tool: "SRC_ITSM_TOOL"
+      extraction_date: "EXTRACTION_DATE"
+
+    # Columns to use for embedding generation
+    # Based on embed_CIR_data.py convert_to_str() function
+    # These will be concatenated in the specified order to create the text for embedding
+    embedding_columns:
+      - name: "affected_customers"
+        label: "Customer"
+      - name: "branch"
+        label: "Branch"
+      - name: "incident"
+        label: "Incident"
+      - name: "actual_start_time"
+        label: "Time"
+      - name: "incident_impact_description"
+        label: "Description"
+      - name: "cause"
+        label: "Cause"
+      - name: "resolution"
+        label: "Resolution"
+
+    # IMPORTANT: impacted_cbas_designated_site is critical for location-based queries
+    # This field indicates where the incident occurred
+    important_fields:
+      - impacted_cbas_designated_site  # Location field - critical for chatbot queries
+
+    # Optional: Data transformations
+    transformations:
+      # Date parsing formats for timestamp columns
+      # Adjust these formats based on your actual data format
+      date_formats:
+        actual_start_time: "%Y-%m-%d %H:%M:%S"
+        reported_start_time: "%Y-%m-%d %H:%M:%S"
+        resolution_time: "%Y-%m-%d %H:%M:%S"
+
+      # Optional: Value mappings for categorical columns
+      # Uncomment and adjust if needed
+      # value_mappings:
+      #   priority:
+      #     "1": "P1"
+      #     "2": "P2"
+      #     "3": "P3"
+      #     "4": "P4"
+
+    # Data filtering (applied before transformations)
+    filters:
+      # Customers to exclude from ingestion
+      exclude_customers:
+        - "DND"
+        - "RCMP"
+
+    # Enable/disable this table
+    enabled: true
+
+# Embedding configuration
+embedding:
+  # Model to use for embeddings
+  model: "text-embedding-3-large"
+  # Dimensions (for text-embedding-3 models)
+  dimensions: 3072
+  # Batch size for embedding generation
+  batch_size: 100
+  # Fallback model (optional)
+  fallback_model: "nomic-embed-text"
+  fallback_dimensions: 768
+
+# Processing configuration
+processing:
+  # Batch size for database inserts
+  db_batch_size: 1000
+  # Whether to update existing records or skip duplicates
+  update_existing: false
+  # Whether to generate embeddings during ingestion (true) or later (false)
+  generate_embeddings: true
+  # Whether to run clustering after ingestion
+  auto_cluster: true
+  # Whether to extract entities after ingestion
+  auto_extract_entities: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/azure_ingestion.log"
