@@ -350,7 +350,7 @@ uvicorn==0.35.0
     # via
     #   fastapi-app (pyproject.toml)
     #   mcp
-wrapt==1.17.2
+wrapt==2.3.0
     # via
     #   deprecated
     #   opentelemetry-instrumentation
