@@ -35,7 +35,7 @@ azure-core==1.35.0
     #   azure-monitor-opentelemetry
     #   azure-monitor-opentelemetry-exporter
     #   msrest
-azure-core-tracing-opentelemetry==1.0.0b12
+azure-core-tracing-opentelemetry==1.0.0b13
     # via azure-monitor-opentelemetry
 azure-identity==1.23.1
     # via
